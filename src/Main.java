@@ -1,0 +1,25 @@
+//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
+// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+void main() {
+
+    IO.println(wordToValue("one"));
+    IO.println(wordToValueUsingYeild("two"));
+}
+
+//Java 9 switch expression: (->)
+public int wordToValue(String s) {
+    return switch(s) {
+        case "one" -> 1;
+        case "two" -> 2;
+        default -> -1;
+    };
+}
+
+//Java 9 switch expression: (->)
+public int wordToValueUsingYeild(String s) {
+    return switch(s) {
+        case "one": yield 1;
+        case "two": yield 2;
+        default: yield -1;
+    };
+}
